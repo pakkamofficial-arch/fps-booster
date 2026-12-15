@@ -1,0 +1,18 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+login details.txt
+**/server/data/
+node_modules/
+logs/
+*.log
+coverage/
+test-results/
+**/bin/
+**/obj/
+**/.vs/
+release/
+*.db
+*.db-wal
+*.db-shm

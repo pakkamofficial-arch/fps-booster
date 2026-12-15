@@ -1,0 +1,23 @@
+APZZ ULTIMATE — Software License & Third-Party Notices
+========================================================
+
+Copyright (c) 2026 APZZ Systems. All rights reserved.
+
+APZZ ULTIMATE is licensed for offline workstation installation on a one-device-
+per-license basis. Unauthorized redistribution, key extraction, or signature
+forgery is prohibited.
+
+THIRD-PARTY OPEN SOURCE COMPONENTS
+----------------------------------
+1. LibreHardwareMonitorLib (v0.9.6)
+   License: Mozilla Public License 2.0 (MPL-2.0)
+   https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+
+2. Intel PresentMon (v2.6.1 Console CLI)
+   License: MIT License
+   Copyright (c) Intel Corporation
+   https://github.com/GameTechDev/PresentMon
+
+3. Microsoft.Data.Sqlite & Microsoft.Extensions.* (.NET 10)
+   License: MIT License
+   Copyright (c) .NET Foundation and Contributors

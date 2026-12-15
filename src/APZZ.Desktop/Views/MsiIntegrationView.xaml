@@ -1,0 +1,89 @@
+<UserControl x:Class="APZZ.Desktop.Views.MsiIntegrationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:APZZ.Desktop.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,8,16">
+            <DockPanel Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource PageTitleStyle}" Text="{Binding PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{Binding PageSubtitle}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Refresh Detection" Command="{Binding RefreshDetectionCommand}" Margin="0,0,8,0" />
+                    <Button Style="{StaticResource PrimaryButtonStyle}" Content="Launch MSI App Player" Command="{Binding LaunchMsiCommand}" />
+                </StackPanel>
+            </DockPanel>
+
+            <UniformGrid Columns="4" Margin="0,0,0,14">
+                <controls:MetricCard Title="MSI STATUS" TagLabel="PROCESS" ValueText="{Binding MsiStatusText}" SubText="{Binding HealthStatusText}" Margin="0,0,10,0" />
+                <controls:MetricCard Title="ACTUAL PID" TagLabel="DYNAMIC" ValueText="{Binding PrimaryPidText}" SubText="{Binding AllPidsText}" Margin="0,0,10,0" />
+                <controls:MetricCard Title="MEMORY / CPU TIME" TagLabel="FOOTPRINT" ValueText="{Binding MemoryText}" SubText="{Binding CpuTimeText}" Margin="0,0,10,0" />
+                <controls:MetricCard Title="FREE FIRE STATUS" TagLabel="GAME" ValueText="{Binding FreeFireStatusText}" SubText="{Binding Detection.FreeFireEvidence}" />
+            </UniformGrid>
+
+            <Border Style="{StaticResource ApzzCardStyle}" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource FieldLabelStyle}" Text="Process Name" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" FontWeight="SemiBold" Text="{Binding Detection.ProcessName}" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource FieldLabelStyle}" Text="Executable Location" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" FontFamily="Consolas" TextWrapping="Wrap" Text="{Binding Detection.ExecutablePath}" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource FieldLabelStyle}" Text="Window Title" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Text="{Binding Detection.WindowTitle}" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource FieldLabelStyle}" Text="Process Priority / Threads" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Detection.ProcessPriority}" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Style="{StaticResource FieldLabelStyle}" Text="Discovered Install Dir" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" FontFamily="Consolas" TextWrapping="Wrap" Text="{Binding Detection.DiscoveredInstallPath}" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Style="{StaticResource FieldLabelStyle}" Text="Integration Guarantee" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" Foreground="{DynamicResource BrushPrimaryGreen}"
+                               Text="APZZ never modifies, patches, replaces, or alters MSI App Player binaries." />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource ApzzCardStyle}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="User-Configured MSI Installation Location" />
+                    <TextBlock FontSize="12" Foreground="{DynamicResource BrushTextSecondary}" Margin="0,4,0,12"
+                               Text="Optionally point APZZ to your custom HD-Player.exe or MSI App Player installation folder." />
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Text="{Binding ConfiguredPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" />
+                        <Button Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Content="Browse..." Command="{Binding BrowsePathCommand}" Margin="0,0,8,0" />
+                        <Button Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}" Content="Auto-Detect" Command="{Binding AutoDiscoverPathCommand}" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource PrimaryButtonStyle}" Content="Save MSI Path" Command="{Binding SaveConfiguredPathCommand}" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open Install Folder" Command="{Binding OpenInstallFolderCommand}" />
+                    </StackPanel>
+
+                    <TextBlock Margin="0,12,0,0" Foreground="{DynamicResource BrushTextSecondary}" Text="{Binding StatusMessage}"
+                               Visibility="{Binding StatusMessage, Converter={StaticResource NullEmptyToVis}}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,23 @@
+APZZ ULTIMATE v1.0.0 — Release Notes
+======================================
+
+Highlights in v1.0.0:
+- Compact .NET 10 LTS WPF x64 framework-dependent single-file release
+  (APZZUltimate.exe) and < 20 MB bootstrap installer (APZZUltimate-Setup.exe).
+- Dark Charcoal & Emerald desktop UI with responsive customer pages.
+- Real hardware telemetry: CPU usage & clock speed, RAM & available memory,
+  GPU usage, GPU/CPU temperatures (when supported), GPU VRAM, disk I/O,
+  network throughput, and system uptime. Unsupported sensors display N/A.
+- Genuine Intel PresentMon integration for Current FPS, Average FPS, 1% Low FPS,
+  frame-time milliseconds, and rolling frame-time graph.
+- Non-invasive MSI App Player & Free Fire detection with dynamic PID tracking
+  and automatic reconnection when MSI restarts.
+- Three safe optimization modes (Balanced, Smooth Gaming, Live Gaming) with
+  10-step Start Boost approval workflow, Before/After performance comparison,
+  and always-accessible Emergency Stop.
+- Isolated Admin Authority Console (APZZAdminConsole.exe) with automatic
+  first-launch provisioning of APZZ-ADMIN-01..05, salted PBKDF2-SHA256
+  (310,000 iterations), temporary failed-login lockout, optional password
+  change & role-based admin creation, DPAPI ECDSA P-256 signing vault,
+  and machine-bound offline licensing.
+- SQLite pre-migration backup checkpoints, schema migrations, and recovery.

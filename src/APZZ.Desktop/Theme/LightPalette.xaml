@@ -1,0 +1,63 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- APZZ ULTIMATE Clean Light Slate & Emerald Palette -->
+    <Color x:Key="ColorBgCanvas">#F4F7F5</Color>
+    <Color x:Key="ColorBgSidebar">#EBF0ED</Color>
+    <Color x:Key="ColorBgCard">#FFFFFF</Color>
+    <Color x:Key="ColorBgCardElevated">#F8FAF9</Color>
+    <Color x:Key="ColorBgInput">#FFFFFF</Color>
+    <Color x:Key="ColorBgPopup">#FFFFFF</Color>
+    <Color x:Key="ColorBgHover">#DFF2E7</Color>
+    <Color x:Key="ColorNavHover">#E2EBE5</Color>
+    <Color x:Key="ColorBgRow">#FFFFFF</Color>
+    <Color x:Key="ColorBgRowAlt">#F5F8F6</Color>
+    <Color x:Key="ColorBorderSubtle">#C7D3CC</Color>
+    <Color x:Key="ColorBorderAccent">#138D55</Color>
+
+    <Color x:Key="ColorPrimaryGreen">#138D55</Color>
+    <Color x:Key="ColorPrimaryGreenHover">#16A765</Color>
+    <Color x:Key="ColorSecondaryGreen">#0E6F43</Color>
+    <Color x:Key="ColorEmeraldSoft">#DDF3E8</Color>
+
+    <Color x:Key="ColorDangerRed">#C93B3B</Color>
+    <Color x:Key="ColorDangerRedHover">#DC4B4B</Color>
+    <Color x:Key="ColorDangerSoft">#FBE8E8</Color>
+    <Color x:Key="ColorWarningAmber">#B87A14</Color>
+    <Color x:Key="ColorWarningSoft">#FDF4E2</Color>
+
+    <Color x:Key="ColorTextPrimary">#18201C</Color>
+    <Color x:Key="ColorTextSecondary">#495951</Color>
+    <Color x:Key="ColorTextMuted">#68776F</Color>
+    <Color x:Key="ColorHoverText">#13261C</Color>
+    <Color x:Key="ColorSelectedText">#13261C</Color>
+
+    <SolidColorBrush x:Key="BrushBgCanvas" Color="{StaticResource ColorBgCanvas}" />
+    <SolidColorBrush x:Key="BrushBgSidebar" Color="{StaticResource ColorBgSidebar}" />
+    <SolidColorBrush x:Key="BrushBgCard" Color="{StaticResource ColorBgCard}" />
+    <SolidColorBrush x:Key="BrushBgCardElevated" Color="{StaticResource ColorBgCardElevated}" />
+    <SolidColorBrush x:Key="BrushBgInput" Color="{StaticResource ColorBgInput}" />
+    <SolidColorBrush x:Key="BrushBgPopup" Color="{StaticResource ColorBgPopup}" />
+    <SolidColorBrush x:Key="BrushBgHover" Color="{StaticResource ColorBgHover}" />
+    <SolidColorBrush x:Key="BrushNavHover" Color="{StaticResource ColorNavHover}" />
+    <SolidColorBrush x:Key="BrushBgRow" Color="{StaticResource ColorBgRow}" />
+    <SolidColorBrush x:Key="BrushBgRowAlt" Color="{StaticResource ColorBgRowAlt}" />
+    <SolidColorBrush x:Key="BrushBorderSubtle" Color="{StaticResource ColorBorderSubtle}" />
+    <SolidColorBrush x:Key="BrushBorderAccent" Color="{StaticResource ColorBorderAccent}" />
+
+    <SolidColorBrush x:Key="BrushPrimaryGreen" Color="{StaticResource ColorPrimaryGreen}" />
+    <SolidColorBrush x:Key="BrushPrimaryGreenHover" Color="{StaticResource ColorPrimaryGreenHover}" />
+    <SolidColorBrush x:Key="BrushSecondaryGreen" Color="{StaticResource ColorSecondaryGreen}" />
+    <SolidColorBrush x:Key="BrushEmeraldSoft" Color="{StaticResource ColorEmeraldSoft}" />
+
+    <SolidColorBrush x:Key="BrushDangerRed" Color="{StaticResource ColorDangerRed}" />
+    <SolidColorBrush x:Key="BrushDangerRedHover" Color="{StaticResource ColorDangerRedHover}" />
+    <SolidColorBrush x:Key="BrushDangerSoft" Color="{StaticResource ColorDangerSoft}" />
+    <SolidColorBrush x:Key="BrushWarningAmber" Color="{StaticResource ColorWarningAmber}" />
+    <SolidColorBrush x:Key="BrushWarningSoft" Color="{StaticResource ColorWarningSoft}" />
+
+    <SolidColorBrush x:Key="BrushTextPrimary" Color="{StaticResource ColorTextPrimary}" />
+    <SolidColorBrush x:Key="BrushTextSecondary" Color="{StaticResource ColorTextSecondary}" />
+    <SolidColorBrush x:Key="BrushTextMuted" Color="{StaticResource ColorTextMuted}" />
+    <SolidColorBrush x:Key="BrushHoverText" Color="{StaticResource ColorHoverText}" />
+    <SolidColorBrush x:Key="BrushSelectedText" Color="{StaticResource ColorSelectedText}" />
+</ResourceDictionary>

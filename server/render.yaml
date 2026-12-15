@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: apzz-licensing-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL
+        sync: false
+      - key: OFFLINE_GRACE_HOURS
+        value: "72"
+      - key: APZZ_ADMIN_API_TOKEN
+        sync: false
+      - key: APZZ_SIGNING_PRIVATE_KEY_PEM
+        sync: false

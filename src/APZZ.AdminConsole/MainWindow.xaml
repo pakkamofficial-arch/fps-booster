@@ -1,0 +1,770 @@
+<Window x:Class="APZZ.AdminConsole.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:APZZ.AdminConsole.Controls"
+        Title="APZZ ULTIMATE — Admin Console"
+        Width="1260" Height="820" MinWidth="1020" MinHeight="680"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgCanvas}">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="42"
+                      ResizeBorderThickness="6"
+                      CornerRadius="0"
+                      GlassFrameThickness="0" />
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style x:Key="BannerStatusStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryGreen}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource DangerRed}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="MetricValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+        </Style>
+
+        <Style x:Key="MetricLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="ValidityChoiceRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="Background" Value="{DynamicResource BgSubtle}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="18,12" />
+            <Setter Property="Margin" Value="0,0,10,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryGreen}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BgNavActive}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryGreen}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="WindowRootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="42" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom Theme-Consistent Window Chrome Bar -->
+        <Border Grid.Row="0" Background="{DynamicResource BgSidebar}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True" Margin="16,0,6,0">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="APZZ ULTIMATE" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource PrimaryGreen}" />
+                    <TextBlock Text=" — Administrator Authority Console" FontSize="12.5" Foreground="{DynamicResource TextMuted}" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button x:Name="MinimizeButton" AutomationProperties.Name="Minimize" Click="MinimizeButton_Click" Style="{StaticResource AdminCaptionButtonStyle}" Content="—" ToolTip="Minimize" />
+                    <Button x:Name="MaximizeButton" AutomationProperties.Name="Maximize" Click="MaximizeButton_Click" Style="{StaticResource AdminCaptionButtonStyle}" Content="□" ToolTip="Maximize" />
+                    <Button x:Name="CloseButton" AutomationProperties.Name="Close" Click="CloseButton_Click" Style="{StaticResource AdminCloseButtonStyle}" Content="✕" ToolTip="Close" />
+                </StackPanel>
+
+                <Border Background="Transparent" />
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <!-- LOGIN SCREEN -->
+        <Border Style="{StaticResource PanelBorder}" Width="410" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="28"
+                Visibility="{Binding IsLoginVisible, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <TextBlock Text="APZZ ULTIMATE" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryGreen}" />
+                <TextBlock Text="Administrator Sign-In" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,6" />
+                <TextBlock Text="Sign in with your administrator username and password." Foreground="{DynamicResource TextMuted}" Margin="0,0,0,18" TextWrapping="Wrap" />
+
+                <TextBlock Text="Username" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,5" />
+                <TextBox Text="{Binding LoginUsername, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+
+                <TextBlock Text="Password" FontSize="12" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,5" />
+                <controls:SecurePasswordField Password="{Binding LoginPassword}" Margin="0,0,0,12" />
+
+                <CheckBox IsChecked="{Binding RememberMe}" Content="Remember Me (Windows DPAPI protected)" Margin="0,0,0,6" />
+                <CheckBox IsChecked="{Binding AutoLoginEnabled}" IsEnabled="{Binding RememberMe}" Content="Auto Login (sign in automatically on next launch)" Margin="0,0,0,16" />
+
+                <Button Style="{StaticResource GreenBtn}" Content="Sign In" IsDefault="True" Command="{Binding LoginCommand}" />
+                <Button Style="{StaticResource DarkBtn}" Content="Clear Saved Credentials" Command="{Binding ForgetSavedCredentialsCommand}"
+                        Visibility="{Binding HasSavedCredentials, Converter={StaticResource BoolToVis}}" Margin="0,8,0,0" />
+
+                <TextBlock Text="{Binding LoginStatusMessage}" Tag="{Binding LoginHasError}"
+                           Style="{StaticResource BannerStatusStyle}" Margin="0,14,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- AUTHENTICATED ADMIN SHELL -->
+        <Grid Visibility="{Binding IsShellVisible, Converter={StaticResource BoolToVis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT SIDEBAR (EXACT 6 ITEMS) -->
+            <Border Grid.Column="0" Background="{DynamicResource BgSidebar}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Margin="18,18,18,14">
+                        <TextBlock Text="APZZ ULTIMATE" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryGreen}" />
+                        <TextBlock Text="License Authority" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,2,0,0" />
+                    </StackPanel>
+
+                    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,1,0,0" Padding="14">
+                        <StackPanel>
+                            <TextBlock Text="{Binding CurrentAdminName}" FontWeight="SemiBold" FontSize="13" />
+                            <TextBlock Text="{Binding CurrentAdminRoleLabel}" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,1,0,10" />
+                            <Button Style="{StaticResource DarkBtn}" Content="Sign Out" Command="{Binding LogoutCommand}" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Margin="0,6,0,0">
+                        <RadioButton Style="{StaticResource SidebarNavRadio}" Content="Dashboard" IsChecked="{Binding IsDashboardActive}" GroupName="Nav" />
+                        <RadioButton Style="{StaticResource SidebarNavRadio}" Content="Generate License" IsChecked="{Binding IsGenerateActive}" GroupName="Nav" />
+                        <RadioButton Style="{StaticResource SidebarNavRadio}" Content="Manage Licenses" IsChecked="{Binding IsManageActive}" GroupName="Nav" />
+                        <RadioButton Style="{StaticResource SidebarNavRadio}" Content="Admin Accounts" IsChecked="{Binding IsAdminsActive}" GroupName="Nav" />
+                        <RadioButton Style="{StaticResource SidebarNavRadio}" Content="Activity History" IsChecked="{Binding IsActivityActive}" GroupName="Nav" />
+                        <RadioButton Style="{StaticResource SidebarNavRadio}" Content="Settings" IsChecked="{Binding IsSettingsActive}" GroupName="Nav" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- RIGHT MAIN WORKSPACE -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- TOP HEADER & STATUS -->
+                <Border Grid.Row="0" Background="{DynamicResource BgSidebar}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="22,12">
+                    <DockPanel>
+                        <TextBlock Text="{Binding PageHeaderTitle}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <TextBlock Text="{Binding StatusMessage}" Tag="{Binding StatusHasError}" Style="{StaticResource BannerStatusStyle}"
+                                       VerticalAlignment="Center" Margin="0,0,14,0" MaxWidth="520" />
+                            <Button Style="{StaticResource DarkBtn}" Content="Refresh" Command="{Binding RefreshCommand}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- PAGE CONTENT -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="22,18">
+                    <Grid>
+                        <!-- 1. DASHBOARD -->
+                        <StackPanel Visibility="{Binding IsDashboardActive, Converter={StaticResource BoolToVis}}">
+                            <UniformGrid Columns="6" Margin="0,0,0,16">
+                                <Border Style="{StaticResource PanelBorder}" Margin="0,0,10,0" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MetricLabelStyle}" Text="TOTAL LICENSES" />
+                                        <TextBlock Style="{StaticResource MetricValueStyle}" Text="{Binding Metrics.TotalLicenses}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource PanelBorder}" Margin="0,0,10,0" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MetricLabelStyle}" Text="ACTIVE LICENSES" />
+                                        <TextBlock Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource PrimaryGreen}" Text="{Binding Metrics.ActiveLicenses}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource PanelBorder}" Margin="0,0,10,0" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MetricLabelStyle}" Text="UNUSED LICENSES" />
+                                        <TextBlock Style="{StaticResource MetricValueStyle}" Text="{Binding Metrics.UnusedLicenses}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource PanelBorder}" Margin="0,0,10,0" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MetricLabelStyle}" Text="EXPIRED LICENSES" />
+                                        <TextBlock Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource WarningAmber}" Text="{Binding Metrics.ExpiredLicenses}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource PanelBorder}" Margin="0,0,10,0" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MetricLabelStyle}" Text="REVOKED LICENSES" />
+                                        <TextBlock Style="{StaticResource MetricValueStyle}" Foreground="{DynamicResource DangerRed}" Text="{Binding Metrics.RevokedLicenses}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource PanelBorder}" Padding="14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource MetricLabelStyle}" Text="ACTIVATED DEVICES" />
+                                        <TextBlock Style="{StaticResource MetricValueStyle}" Text="{Binding Metrics.TotalActivatedDevices}" />
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="14" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="14" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource PanelBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="Recently Generated Licenses" FontWeight="SemiBold" Margin="0,0,0,8" />
+                                        <DataGrid ItemsSource="{Binding RecentGeneratedLicenses}" Height="180">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Key" Binding="{Binding LicenseKey}" Width="75" FontFamily="Consolas" />
+                                                <DataGridTextColumn Header="Validity" Binding="{Binding ValidityDisplay}" Width="85" />
+                                                <DataGridTextColumn Header="Status" Binding="{Binding StatusDisplay}" Width="75" />
+                                                <DataGridTextColumn Header="Created By" Binding="{Binding IssuedByAdminId}" Width="*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource PanelBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="Recently Activated Devices" FontWeight="SemiBold" Margin="0,0,0,8" />
+                                        <DataGrid ItemsSource="{Binding RecentActivatedDevices}" Height="180">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Key" Binding="{Binding LicenseKey}" Width="70" FontFamily="Consolas" />
+                                                <DataGridTextColumn Header="Device" Binding="{Binding DeviceDisplay}" Width="*" />
+                                                <DataGridTextColumn Header="Activated (UTC)" Binding="{Binding ActivatedAtUtc, StringFormat=MM-dd HH:mm}" Width="105" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource PanelBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="Recently Revoked Licenses" FontWeight="SemiBold" Margin="0,0,0,8" />
+                                        <DataGrid ItemsSource="{Binding RecentRevokedLicenses}" Height="180">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Key" Binding="{Binding LicenseKey}" Width="70" FontFamily="Consolas" />
+                                                <DataGridTextColumn Header="Revoked By" Binding="{Binding RevokedBy}" Width="115" />
+                                                <DataGridTextColumn Header="Reason" Binding="{Binding RevocationReason}" Width="*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource PanelBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="Recent Administrator Activity" FontWeight="SemiBold" Margin="0,0,0,8" />
+                                        <DataGrid ItemsSource="{Binding RecentActivity}" Height="180">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Actor" Binding="{Binding Actor}" Width="110" />
+                                                <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="130" />
+                                                <DataGridTextColumn Header="Time (UTC)" Binding="{Binding TimestampUtc, StringFormat=MM-dd HH:mm}" Width="*" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- 2. GENERATE LICENSE -->
+                        <StackPanel MaxWidth="660" HorizontalAlignment="Left" Visibility="{Binding IsGenerateActive, Converter={StaticResource BoolToVis}}">
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,16">
+                                <StackPanel>
+                                    <TextBlock Text="Select License Validity" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                    <TextBlock Text="Generates a unique cryptographically signed 5-letter uppercase key (Status: UNUSED) bound to the first activating customer PC."
+                                               Foreground="{DynamicResource TextMuted}" Margin="0,0,0,8" TextWrapping="Wrap" />
+                                    <TextBlock FontSize="11.5" Margin="0,0,0,14">
+                                        <Run Text="Central Server Status: " Foreground="{DynamicResource TextMuted}" />
+                                        <Run Text="{Binding CentralConnectionStatusText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryGreen}" />
+                                    </TextBlock>
+
+                                    <WrapPanel Margin="0,0,0,12">
+                                        <RadioButton Style="{StaticResource ValidityChoiceRadio}" Content="1 Day" IsChecked="{Binding IsDays1Selected}" GroupName="Validity" />
+                                        <RadioButton Style="{StaticResource ValidityChoiceRadio}" Content="30 Days" IsChecked="{Binding IsDays30Selected}" GroupName="Validity" />
+                                        <RadioButton Style="{StaticResource ValidityChoiceRadio}" Content="90 Days" IsChecked="{Binding IsDays90Selected}" GroupName="Validity" />
+                                        <RadioButton Style="{StaticResource ValidityChoiceRadio}" Content="180 Days" IsChecked="{Binding IsDays180Selected}" GroupName="Validity" />
+                                        <RadioButton Style="{StaticResource ValidityChoiceRadio}" Content="365 Days" IsChecked="{Binding IsDays365Selected}" GroupName="Validity" />
+                                        <RadioButton Style="{StaticResource ValidityChoiceRadio}" Content="Lifetime" IsChecked="{Binding IsLifetimeSelected}" GroupName="Validity" />
+                                    </WrapPanel>
+
+                                    <Button Style="{StaticResource GreenBtn}" Content="GENERATE LICENSE" Command="{Binding GenerateLicenseCommand}" HorizontalAlignment="Left" MinWidth="220" Padding="24,11" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}" Visibility="{Binding HasGeneratedLicense, Converter={StaticResource BoolToVis}}">
+                                <StackPanel>
+                                    <TextBlock Text="Generated License Key" FontSize="12" Foreground="{DynamicResource TextMuted}" FontWeight="SemiBold" />
+                                    <DockPanel Margin="0,8,0,14">
+                                        <TextBox Text="{Binding LastGeneratedLicense.LicenseKey, Mode=OneWay}" IsReadOnly="True"
+                                                 FontFamily="Consolas" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource PrimaryGreen}"
+                                                 Width="180" HorizontalContentAlignment="Center" Margin="0,0,12,0" />
+                                        <Button Style="{StaticResource DarkBtn}" Content="Copy Key" Command="{Binding CopyKeyCommand}" CommandParameter="{Binding LastGeneratedLicense.LicenseKey}"
+                                                HorizontalAlignment="Left" Padding="18,10" />
+                                    </DockPanel>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="26" />
+                                            <RowDefinition Height="26" />
+                                            <RowDefinition Height="26" />
+                                            <RowDefinition Height="26" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Validity Period:" Foreground="{DynamicResource TextMuted}" />
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding LastGeneratedLicense.ValidityDisplay}" FontWeight="SemiBold" />
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Creation Date (UTC):" Foreground="{DynamicResource TextMuted}" />
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LastGeneratedLicense.IssuedAtUtc, StringFormat=yyyy-MM-dd HH:mm}" />
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Expiry Date:" Foreground="{DynamicResource TextMuted}" />
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding LastGeneratedLicense.ExpiryDisplay}" />
+
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Created By Admin:" Foreground="{DynamicResource TextMuted}" />
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding LastGeneratedLicense.IssuedByAdminId}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 3. MANAGE LICENSES -->
+                        <StackPanel Visibility="{Binding IsManageActive, Converter={StaticResource BoolToVis}}">
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,12" Padding="12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="150" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <TextBlock Text="Search (Key, Admin, Device)" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <TextBox Text="{Binding LicenseSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock Text="Status" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <ComboBox ItemsSource="{Binding StatusFilterOptions}" SelectedItem="{Binding SelectedStatusFilter}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Validity" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <ComboBox ItemsSource="{Binding ValidityFilterOptions}" SelectedItem="{Binding SelectedValidityFilter}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Revoke Confirmation Bar -->
+                            <Border Style="{StaticResource PanelBorder}" BorderBrush="{DynamicResource DangerRed}" Margin="0,0,0,12" Padding="14"
+                                    Visibility="{Binding IsRevokeConfirmVisible, Converter={StaticResource BoolToVis}}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Style="{StaticResource RedBtn}" Content="Confirm Permanent Revoke" Command="{Binding ConfirmRevokeCommand}" Margin="8,0,8,0" />
+                                        <Button Style="{StaticResource DarkBtn}" Content="Cancel" Command="{Binding CancelRevokeCommand}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource DangerRed}">
+                                            <Run Text="Confirm Permanent Revocation for Key: " />
+                                            <Run Text="{Binding PendingRevokeLicense.LicenseKey, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <TextBox Text="{Binding RevocationReasonInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,10,0"
+                                                 ToolTip="Enter revocation reason (recorded permanently in audit logs)" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}" Padding="0">
+                                <DataGrid ItemsSource="{Binding FilteredLicenses}" SelectedItem="{Binding SelectedLicense}" MaxHeight="520" BorderThickness="0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="License Key" Binding="{Binding LicenseKey}" Width="105" FontFamily="Consolas" FontWeight="Bold" />
+                                        <DataGridTextColumn Header="Validity" Binding="{Binding ValidityDisplay}" Width="100" />
+                                        <DataGridTextColumn Header="Created By" Binding="{Binding IssuedByAdminId}" Width="135" />
+                                        <DataGridTextColumn Header="Device" Binding="{Binding DeviceDisplay}" Width="*" />
+                                        <DataGridTextColumn Header="Status" Binding="{Binding StatusDisplay}" Width="90" />
+                                        <DataGridTemplateColumn Header="Actions" Width="230">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Style="{StaticResource DarkBtn}" Content="Details" Padding="8,3" Margin="0,0,6,0"
+                                                                Command="{Binding DataContext.OpenDetailsCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}" />
+                                                        <Button Style="{StaticResource DarkBtn}" Content="Copy Key" Padding="8,3" Margin="0,0,6,0"
+                                                                Command="{Binding DataContext.CopyKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding LicenseKey}" />
+                                                        <Button Style="{StaticResource RedBtn}" Content="Revoke" Padding="8,3" IsEnabled="{Binding CanRevoke}"
+                                                                Command="{Binding DataContext.PromptRevokeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 3B. LICENSE DETAILS VIEW -->
+                        <StackPanel MaxWidth="780" HorizontalAlignment="Left" Visibility="{Binding IsDetailsActive, Converter={StaticResource BoolToVis}}">
+                            <DockPanel Margin="0,0,0,14">
+                                <Button Style="{StaticResource DarkBtn}" Content="← Back to Manage Licenses" Command="{Binding BackToManageLicensesCommand}" />
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Style="{StaticResource DarkBtn}" Content="Copy License Key" Command="{Binding CopyKeyCommand}" CommandParameter="{Binding DetailsLicense.LicenseKey}" Margin="0,0,8,0" />
+                                    <Button Style="{StaticResource DarkBtn}" Content="Reset Device Binding" Command="{Binding ResetDeviceBindingCommand}" IsEnabled="{Binding DetailsLicense.CanResetDevice}" Margin="0,0,8,0" />
+                                    <Button Style="{StaticResource DarkBtn}" Content="Export .apzzlic" Command="{Binding ExportLicenseFileCommand}" CommandParameter="{Binding DetailsLicense}" Margin="0,0,8,0" />
+                                    <Button Style="{StaticResource RedBtn}" Content="Revoke License" Command="{Binding PromptRevokeCommand}" CommandParameter="{Binding DetailsLicense}" IsEnabled="{Binding DetailsLicense.CanRevoke}" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <Border Style="{StaticResource PanelBorder}" BorderBrush="{DynamicResource DangerRed}" Margin="0,0,0,12" Padding="14"
+                                    Visibility="{Binding IsRevokeConfirmVisible, Converter={StaticResource BoolToVis}}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Style="{StaticResource RedBtn}" Content="Confirm Revoke" Command="{Binding ConfirmRevokeCommand}" Margin="8,0,8,0" />
+                                        <Button Style="{StaticResource DarkBtn}" Content="Cancel" Command="{Binding CancelRevokeCommand}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Reason for Permanent Revocation:" FontWeight="SemiBold" Foreground="{DynamicResource DangerRed}" />
+                                        <TextBox Text="{Binding RevocationReasonInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,10,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="190" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="32" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Full License Key" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DetailsLicense.LicenseKey}" FontFamily="Consolas" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource PrimaryGreen}" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="License Status" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DetailsLicense.StatusDisplay}" FontWeight="SemiBold" />
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Validity Period" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding DetailsLicense.ValidityDisplay}" />
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Creation Date (UTC)" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding DetailsLicense.IssuedAtUtc, StringFormat=yyyy-MM-dd HH:mm:ss}" />
+
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Expiry Date" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DetailsLicense.ExpiryDisplay}" />
+
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Created By Admin" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding DetailsLicense.IssuedByAdminId}" />
+
+                                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Device Fingerprint" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding DetailsLicense.DeviceDisplay}" FontFamily="Consolas" />
+
+                                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Activation Date (UTC)" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding DetailsLicense.ActivatedAtUtc, StringFormat=yyyy-MM-dd HH:mm:ss, TargetNullValue=Not activated yet}" />
+
+                                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Last Validation Date (UTC)" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding DetailsLicense.LastValidatedUtc, StringFormat=yyyy-MM-dd HH:mm:ss, TargetNullValue=—}" />
+
+                                    <Border Grid.Row="9" Grid.ColumnSpan="2" Margin="0,10,0,0" Padding="12" Background="{DynamicResource BgSubtle}"
+                                            BorderBrush="{DynamicResource DangerRed}" BorderThickness="1" CornerRadius="4"
+                                            Visibility="{Binding HasRevocationDetails, Converter={StaticResource BoolToVis}}">
+                                        <StackPanel>
+                                            <TextBlock Text="Revocation Record" FontWeight="SemiBold" Foreground="{DynamicResource DangerRed}" Margin="0,0,0,4" />
+                                            <TextBlock>
+                                                <Run Text="Revoked By: " Foreground="{DynamicResource TextMuted}" />
+                                                <Run Text="{Binding DetailsLicense.RevokedBy, Mode=OneWay}" />
+                                                <Run Text="  |  At (UTC): " Foreground="{DynamicResource TextMuted}" />
+                                                <Run Text="{Binding DetailsLicense.RevokedAtUtc, StringFormat=yyyy-MM-dd HH:mm:ss, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Margin="0,3,0,0" TextWrapping="Wrap">
+                                                <Run Text="Reason: " Foreground="{DynamicResource TextMuted}" />
+                                                <Run Text="{Binding DetailsLicense.RevocationReason, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 4. ADMIN ACCOUNTS -->
+                        <StackPanel Visibility="{Binding IsAdminsActive, Converter={StaticResource BoolToVis}}">
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Administrator Roster" FontWeight="SemiBold" Margin="0,0,0,10" />
+                                    <DataGrid ItemsSource="{Binding Administrators}" SelectedItem="{Binding SelectedAdmin}" Height="210" Margin="0,0,0,12">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="140" FontWeight="SemiBold" />
+                                            <DataGridTextColumn Header="Primary" Binding="{Binding IsPrimaryAdmin}" Width="65" />
+                                            <DataGridTextColumn Header="Permissions" Binding="{Binding Permissions}" Width="*" />
+                                            <DataGridTextColumn Header="Active" Binding="{Binding IsActive}" Width="60" />
+                                            <DataGridTextColumn Header="Failed" Binding="{Binding FailedLoginCount}" Width="55" />
+                                            <DataGridTextColumn Header="Locked Until (UTC)" Binding="{Binding LockedUntilUtc, StringFormat=yyyy-MM-dd HH:mm}" Width="125" />
+                                            <DataGridTextColumn Header="Last Login (UTC)" Binding="{Binding LastLoginAtUtc, StringFormat=yyyy-MM-dd HH:mm}" Width="125" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+
+                                    <DockPanel Visibility="{Binding IsPrimaryAdminSignedIn, Converter={StaticResource BoolToVis}}">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource DarkBtn}" Content="Toggle Active" Command="{Binding ToggleAdminActiveCommand}" Margin="8,0,0,0" />
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource DarkBtn}" Content="Reset Selected Password" Command="{Binding ResetAdminPasswordCommand}" Margin="8,0,0,0" />
+                                        <controls:SecurePasswordField Password="{Binding ResetPasswordInput}" />
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Primary Admin Permission Management for Selected Secondary Admin -->
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,14"
+                                    Visibility="{Binding IsPrimaryAdminSignedIn, Converter={StaticResource BoolToVis}}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,10">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource GreenBtn}" Content="Save Permissions"
+                                                Command="{Binding SaveAdminPermissionsCommand}"
+                                                IsEnabled="{Binding CanEditSelectedAdminPermissions}" Padding="14,6" />
+                                        <StackPanel>
+                                            <TextBlock Text="Administrator Permissions (Primary Admin Only)" FontWeight="SemiBold" />
+                                            <TextBlock FontSize="11.5" Foreground="{DynamicResource TextMuted}"
+                                                       Text="Select a non-primary administrator above to customize permissions. APZZ-ADMIN-01 retains full Primary control." />
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <WrapPanel IsEnabled="{Binding CanEditSelectedAdminPermissions}">
+                                        <CheckBox IsChecked="{Binding PermViewLicenses}" Content="View Licenses" Margin="0,0,18,6" />
+                                        <CheckBox IsChecked="{Binding PermIssueLicense}" Content="Generate Licenses" Margin="0,0,18,6" />
+                                        <CheckBox IsChecked="{Binding PermSuspendOrRevokeLicense}" Content="Revoke Licenses" Margin="0,0,18,6" />
+                                        <CheckBox IsChecked="{Binding PermExportImportLicense}" Content="Export / Import" Margin="0,0,18,6" />
+                                        <CheckBox IsChecked="{Binding PermViewAuditLogs}" Content="View Audit Logs" Margin="0,0,18,6" />
+                                        <CheckBox IsChecked="{Binding PermControlledRecovery}" Content="Device Reset Recovery" Margin="0,0,18,6" />
+                                        <CheckBox IsChecked="{Binding PermManageExpiry}" Content="Manage Expiry" Margin="0,0,18,6" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="14" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Change Own Password -->
+                                <Border Grid.Column="0" Style="{StaticResource PanelBorder}">
+                                    <StackPanel>
+                                        <TextBlock Text="Change My Password" FontWeight="SemiBold" Margin="0,0,0,10" />
+                                        <TextBlock Text="Current Password" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <controls:SecurePasswordField Password="{Binding CurrentPasswordInput}" Margin="0,0,0,8" />
+                                        <TextBlock Text="New Password" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <controls:SecurePasswordField Password="{Binding NewOwnPasswordInput}" Margin="0,0,0,8" />
+                                        <TextBlock Text="Confirm New Password" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <controls:SecurePasswordField Password="{Binding ConfirmOwnPasswordInput}" Margin="0,0,0,12" />
+                                        <Button Style="{StaticResource GreenBtn}" Content="Update Password" Command="{Binding ChangeOwnPasswordCommand}" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Create Admin (Primary Admin Only) -->
+                                <Border Grid.Column="2" Style="{StaticResource PanelBorder}"
+                                        Visibility="{Binding IsPrimaryAdminSignedIn, Converter={StaticResource BoolToVis}}">
+                                    <StackPanel>
+                                        <TextBlock Text="Create Additional Admin (Primary Only)" FontWeight="SemiBold" Margin="0,0,0,10" />
+                                        <TextBlock Text="Username" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <TextBox Text="{Binding NewAdminUsername, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                                        <TextBlock Text="Role Preset" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <ComboBox ItemsSource="{Binding RolePresets}" SelectedItem="{Binding SelectedRolePreset}" DisplayMemberPath="Name" Margin="0,0,0,8" />
+                                        <TextBlock Text="Password" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <controls:SecurePasswordField Password="{Binding NewAdminPassword}" Margin="0,0,0,8" />
+                                        <TextBlock Text="Confirm Password" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                        <controls:SecurePasswordField Password="{Binding NewAdminConfirmPassword}" Margin="0,0,0,12" />
+                                        <Button Style="{StaticResource GreenBtn}" Content="Create Admin Account" Command="{Binding CreateAdditionalAdminCommand}" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- 5. ACTIVITY HISTORY -->
+                        <StackPanel Visibility="{Binding IsActivityActive, Converter={StaticResource BoolToVis}}">
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,12" Padding="12">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ActivityScopeNotice}" FontSize="12" Foreground="{DynamicResource PrimaryGreen}" Margin="0,0,0,8" />
+                                    <DockPanel>
+                                        <TextBlock Text="Filter Activity Logs:" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                        <TextBox Text="{Binding AuditSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}" Padding="0">
+                                <DataGrid ItemsSource="{Binding FilteredAuditLogs}" MaxHeight="560" BorderThickness="0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="115" />
+                                        <DataGridTextColumn Header="Admin / Actor" Binding="{Binding Actor}" Width="135" FontWeight="SemiBold" />
+                                        <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="175" />
+                                        <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*" />
+                                        <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding TimestampUtc, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="150" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 6. SETTINGS -->
+                        <StackPanel MaxWidth="760" HorizontalAlignment="Left" Visibility="{Binding IsSettingsActive, Converter={StaticResource BoolToVis}}">
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Appearance &amp; Sound" FontWeight="SemiBold" Margin="0,0,0,12" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="220" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                                            <TextBlock Text="Theme Mode" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                            <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="Global Sound Effects" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,6" />
+                                            <CheckBox IsChecked="{Binding SoundEffectsEnabled}">
+                                                <TextBlock>
+                                                    <Run Text="Sound Effects: " />
+                                                    <Run Text="{Binding SoundEffectsStatusText, Mode=OneWay}" FontWeight="Bold" Foreground="{DynamicResource PrimaryGreen}" />
+                                                </TextBlock>
+                                            </CheckBox>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Login &amp; Security (DPAPI Session Vault)" FontWeight="SemiBold" Margin="0,0,0,10" />
+                                    <TextBlock FontSize="12" Margin="0,0,0,4">
+                                        <Run Text="Remember Me Status: " Foreground="{DynamicResource TextMuted}" />
+                                        <Run Text="{Binding RememberMeStatusText, Mode=OneWay}" FontWeight="SemiBold" />
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Margin="0,0,0,10">
+                                        <Run Text="Session Information: " Foreground="{DynamicResource TextMuted}" />
+                                        <Run Text="{Binding SessionStatusText, Mode=OneWay}" Foreground="{DynamicResource PrimaryGreen}" />
+                                    </TextBlock>
+
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="180" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox Grid.Column="0" VerticalAlignment="Center" IsChecked="{Binding AutoLoginEnabled}" IsEnabled="{Binding HasSavedCredentials}"
+                                                  Content="Auto Login with encrypted DPAPI session token" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Session Expiration (Days)" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                            <ComboBox ItemsSource="{Binding SessionExpiryOptions}" SelectedItem="{Binding SessionExpiryDays}" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <WrapPanel>
+                                        <Button Style="{StaticResource DarkBtn}" Content="Clear Saved Credentials"
+                                                Command="{Binding ForgetSavedCredentialsCommand}" IsEnabled="{Binding HasSavedCredentials}" Margin="0,0,10,0" />
+                                        <Button Style="{StaticResource DarkBtn}" Content="Sign Out &amp; Invalidate Session"
+                                                Command="{Binding LogoutCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Central Licensing Server (Cross-Laptop Activation)" FontWeight="SemiBold" Margin="0,0,0,8" />
+                                    <TextBlock Text="Connects Admin Console to your central HTTPS licensing server so keys generated on this laptop activate cleanly on customer PCs."
+                                               FontSize="11.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                    <TextBlock Text="Licensing Server Base URL (e.g. https://license.yourdomain.com)" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding CentralServerUrlInput, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" Margin="0,0,0,10" />
+
+                                    <TextBlock Text="Admin API Bearer Token (DPAPI encrypted on this PC; never shipped to customers)" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                    <TextBox Text="{Binding CentralAdminTokenInput, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" Margin="0,0,0,10" />
+
+                                    <TextBlock FontSize="12" Margin="0,0,0,10">
+                                        <Run Text="Connection Status: " Foreground="{DynamicResource TextMuted}" />
+                                        <Run Text="{Binding CentralConnectionStatusText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryGreen}" />
+                                    </TextBlock>
+
+                                    <WrapPanel>
+                                        <Button Style="{StaticResource GreenBtn}" Content="Save &amp; Test Central Server" Command="{Binding SaveCentralServerSettingsCommand}" Margin="0,0,10,0" />
+                                        <Button Style="{StaticResource DarkBtn}" Content="Test Connection" Command="{Binding TestCentralConnectionCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Database &amp; Cryptographic Authority" FontWeight="SemiBold" Margin="0,0,0,10" />
+                                    <TextBlock Text="Local Configuration &amp; Vault State Path (Central DB: PostgreSQL)" FontSize="11.5" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Text="{Binding DatabasePathDisplay}" FontFamily="Consolas" Margin="0,2,0,10" TextWrapping="Wrap" />
+
+                                    <TextBlock Text="Signing Authority Key Thumbprint (DPAPI Protected)" FontSize="11.5" Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock Text="{Binding SigningVaultThumbprint}" FontFamily="Consolas" Margin="0,2,0,12" />
+
+                                    <WrapPanel>
+                                        <Button Style="{StaticResource GreenBtn}" Content="Create Database Backup Now" Command="{Binding CreateDatabaseBackupCommand}" Margin="0,0,10,0" />
+                                        <Button Style="{StaticResource DarkBtn}" Content="Export Trusted Public Key (.pem)" Command="{Binding ExportPublicKeyCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Air-Gapped Device Request Signing (.apzzreq)" FontWeight="SemiBold" Margin="0,0,0,8" />
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1.4*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                            <TextBlock Text="Customer Identifier" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                            <TextBox Text="{Binding LegacyCustomerIdentifier, UpdateSourceTrigger=PropertyChanged}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Device Fingerprint" FontSize="11.5" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                            <TextBox Text="{Binding LegacyDeviceFingerprint, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <WrapPanel>
+                                        <Button Style="{StaticResource DarkBtn}" Content="Import Customer Request (.apzzreq)" Command="{Binding ImportLegacyRequestCommand}" Margin="0,0,10,0" />
+                                        <Button Style="{StaticResource GreenBtn}" Content="Issue Device-Bound Signed License" Command="{Binding IssueLegacyBoundLicenseCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource PanelBorder}">
+                                <StackPanel>
+                                    <TextBlock Text="Offline Security &amp; Five-Letter Key Architecture" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBlock Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap"
+                                               Text="Every 5-letter uppercase key is backed by an ECDSA P-256 digital signature, stored in central PostgreSQL with SHA-256 key/device hashes, and bound inside a row-locked transaction on first customer activation (with 72-hour DPAPI-protected offline grace)." />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+        </Grid>
+    </Grid>
+</Window>

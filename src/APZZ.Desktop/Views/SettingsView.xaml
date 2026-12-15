@@ -1,0 +1,120 @@
+<UserControl x:Class="APZZ.Desktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="860" HorizontalAlignment="Left" Margin="0,0,8,16">
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{Binding PageTitle}" />
+            <TextBlock Style="{StaticResource PageSubtitleStyle}" Text="{Binding PageSubtitle}" />
+
+            <!-- Appearance & Global Sound Controls -->
+            <Border Style="{StaticResource ApzzCardStyle}" Margin="0,16,0,14">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Appearance &amp; Sound" Margin="0,0,0,12" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Theme Mode" />
+                            <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Audio Feedback" />
+                            <CheckBox IsChecked="{Binding SoundEffectsEnabled}">
+                                <TextBlock>
+                                    <Run Text="Sound Effects: " />
+                                    <Run Text="{Binding SoundEffectsStatusText, Mode=OneWay}" FontWeight="Bold" Foreground="{DynamicResource BrushPrimaryGreen}" />
+                                </TextBlock>
+                            </CheckBox>
+                            <TextBlock FontSize="11.5" Foreground="{DynamicResource BrushTextMuted}" Margin="22,3,0,0"
+                                       Text="Plays once when God Mode activates or stops cleanly. Safe when muted or without audio hardware." />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Telemetry, Performance & Startup -->
+            <Border Style="{StaticResource ApzzCardStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Telemetry &amp; Performance Preferences" Margin="0,0,0,12" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Polling Interval (ms)" />
+                            <ComboBox ItemsSource="{Binding PollingIntervals}" SelectedItem="{Binding PollingIntervalMs}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Default Performance Mode" />
+                            <ComboBox ItemsSource="{Binding PerformanceModes}" SelectedItem="{Binding ActivePerformanceMode}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Log Level" />
+                            <ComboBox ItemsSource="{Binding LogLevels}" SelectedItem="{Binding LogLevel}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Margin="0,14,0,0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Intel PresentMon CLI Path (optional override)" />
+                        <TextBox Text="{Binding ConfiguredPresentMonPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+                        <CheckBox IsChecked="{Binding AutoDetectMsiOnStartup}" Content="Automatically detect MSI App Player on startup" Margin="0,0,0,8" />
+                        <CheckBox IsChecked="{Binding StartWithWindows}" Content="Launch APZZ ULTIMATE when Windows starts (Current User)" Margin="0,0,0,8" />
+                        <CheckBox IsChecked="{Binding MinimizeToTray}" Content="Keep main window responsive on minimize while optimization stays active" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button Style="{StaticResource PrimaryButtonStyle}" Content="Save Settings" Command="{Binding SaveSettingsCommand}" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Reset Preferences" Command="{Binding ResetPreferencesCommand}" />
+                    </StackPanel>
+
+                    <TextBlock Margin="0,10,0,0" Foreground="{DynamicResource BrushTextSecondary}" Text="{Binding StatusMessage}"
+                               Visibility="{Binding StatusMessage, Converter={StaticResource NullEmptyToVis}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Application & Safe Diagnostics -->
+            <Border Style="{StaticResource ApzzCardStyle}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Application &amp; Workstation Status" Margin="0,0,0,10" />
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="License Status (Read-Only)" />
+                            <TextBlock Text="{Binding LicenseSummary}" Margin="0,0,0,8" Foreground="{DynamicResource BrushPrimaryGreen}" FontWeight="SemiBold" />
+
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Version &amp; Runtime" />
+                            <TextBlock Margin="0,0,0,8">
+                                <Run Text="v" />
+                                <Run Text="{Binding ProductVersion, Mode=OneWay}" />
+                                <Run Text=" • " />
+                                <Run Text="{Binding RuntimeDescription, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Device Fingerprint" />
+                            <TextBlock FontFamily="Consolas" Text="{Binding DeviceFingerprint}" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Local Storage &amp; Logs" />
+                            <TextBlock FontFamily="Consolas" FontSize="11.5" Text="{Binding DatabasePath}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open Data Folder" Command="{Binding OpenDataFolderCommand}" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Open Logs Folder" Command="{Binding OpenLogsFolderCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

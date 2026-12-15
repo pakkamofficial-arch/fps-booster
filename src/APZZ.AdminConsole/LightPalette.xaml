@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BgCanvas" Color="#F3F6F4" />
+    <SolidColorBrush x:Key="BgSidebar" Color="#EAEFE9" />
+    <SolidColorBrush x:Key="BgCard" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BgSubtle" Color="#F7FAF8" />
+    <SolidColorBrush x:Key="BgInput" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BgPopup" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BgHover" Color="#DFF2E7" />
+    <SolidColorBrush x:Key="HoverText" Color="#13261C" />
+    <SolidColorBrush x:Key="BgBtnDark" Color="#E3EAE5" />
+    <SolidColorBrush x:Key="BgBtnDarkHover" Color="#D4E0D7" />
+    <SolidColorBrush x:Key="BgNavHover" Color="#E0E9E2" />
+    <SolidColorBrush x:Key="BgNavActive" Color="#D4EBDD" />
+    <SolidColorBrush x:Key="BgRow" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BgRowAlt" Color="#F5F8F6" />
+    <SolidColorBrush x:Key="BgRowHeader" Color="#EDF2EE" />
+    <SolidColorBrush x:Key="BgRowSelected" Color="#D8EFE1" />
+    <SolidColorBrush x:Key="BorderSubtle" Color="#C7D3CC" />
+    <SolidColorBrush x:Key="PrimaryGreen" Color="#138D55" />
+    <SolidColorBrush x:Key="SecondaryGreen" Color="#0E6B40" />
+    <SolidColorBrush x:Key="DangerRed" Color="#C93B3B" />
+    <SolidColorBrush x:Key="WarningAmber" Color="#B87A14" />
+    <SolidColorBrush x:Key="TextPrimary" Color="#18201C" />
+    <SolidColorBrush x:Key="TextMuted" Color="#5D6B63" />
+</ResourceDictionary>

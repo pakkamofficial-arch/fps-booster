@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>APZZUltimate</AssemblyName>
+    <AssemblyTitle>APZZ ULTIMATE</AssemblyTitle>
+    <RootNamespace>APZZ.Desktop</RootNamespace>
+    <ApplicationIcon>Assets\apzz.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Copyright>Copyright © 2026 APZZ Systems</Copyright>
+    <Description>Standalone Windows Performance Telemetry, MSI App Player Companion &amp; Safe Optimization Utility</Description>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\APZZ.Core\APZZ.Core.csproj" />
+    <ProjectReference Include="..\APZZ.Data\APZZ.Data.csproj" />
+    <ProjectReference Include="..\APZZ.Infrastructure\APZZ.Infrastructure.csproj" />
+    <ProjectReference Include="..\APZZ.Licensing\APZZ.Licensing.csproj" />
+    <ProjectReference Include="..\APZZ.Monitoring\APZZ.Monitoring.csproj" />
+    <ProjectReference Include="..\APZZ.Optimization\APZZ.Optimization.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\**" />
+  </ItemGroup>
+</Project>

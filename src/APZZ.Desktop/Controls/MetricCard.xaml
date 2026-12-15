@@ -1,0 +1,49 @@
+<UserControl x:Class="APZZ.Desktop.Controls.MetricCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource ApzzCardStyle}" Padding="14">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" LastChildFill="False">
+                <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                           FontSize="12"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource BrushTextSecondary}" />
+                <Border DockPanel.Dock="Right"
+                        Background="{DynamicResource BrushEmeraldSoft}"
+                        CornerRadius="4"
+                        Padding="6,2">
+                    <TextBlock Text="{Binding TagLabel, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource BrushPrimaryGreen}" />
+                </Border>
+            </DockPanel>
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,8,0,2"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       TextTrimming="CharacterEllipsis"
+                       Text="{Binding ValueText, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+
+            <TextBlock Grid.Row="2"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource BrushTextMuted}"
+                       TextTrimming="CharacterEllipsis"
+                       Text="{Binding SubText, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+
+            <ProgressBar Grid.Row="3"
+                         Margin="0,10,0,0"
+                         Style="{StaticResource EmeraldProgressBarStyle}"
+                         Value="{Binding ProgressValue, Mode=OneWay, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                         Visibility="{Binding ShowProgress, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVis}}" />
+        </Grid>
+    </Border>
+</UserControl>

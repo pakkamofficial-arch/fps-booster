@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>APZZAdminConsole</AssemblyName>
+    <AssemblyTitle>APZZ ULTIMATE — Administrator Authority Console</AssemblyTitle>
+    <RootNamespace>APZZ.AdminConsole</RootNamespace>
+    <ApplicationIcon>..\APZZ.Desktop\Assets\apzz.ico</ApplicationIcon>
+    <Copyright>Copyright © 2026 APZZ Systems</Copyright>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\APZZ.Core\APZZ.Core.csproj" />
+    <ProjectReference Include="..\APZZ.Data\APZZ.Data.csproj" />
+    <ProjectReference Include="..\APZZ.Infrastructure\APZZ.Infrastructure.csproj" />
+    <ProjectReference Include="..\APZZ.Licensing\APZZ.Licensing.csproj" />
+    <ProjectReference Include="..\APZZ.Licensing.Admin\APZZ.Licensing.Admin.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+  </ItemGroup>
+</Project>

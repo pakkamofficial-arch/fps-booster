@@ -1,0 +1,21 @@
+{
+  "name": "apzz-licensing-server",
+  "version": "2.0.0",
+  "description": "APZZ ULTIMATE Central HTTPS Licensing & ECDSA P-256 Signing Authority API (PostgreSQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "migrate": "node --no-warnings src/migrate.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.13.1"
+  }
+}
