@@ -9,6 +9,7 @@ public static class CustomerClientConfigLoader
     public const string ConfigFileName = "apzz-client.json";
     public const string EnvApiUrlVariable = "APZZ_LICENSING_API_URL";
     public const string EnvGraceHoursVariable = "APZZ_OFFLINE_GRACE_HOURS";
+    public const string DefaultProductionApiUrl = "https://fps-booster.onrender.com";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -17,7 +18,7 @@ public static class CustomerClientConfigLoader
 
     public static CustomerClientConfig Load(IAppPathProvider? pathProvider = null)
     {
-        var baseUrl = string.Empty;
+        var baseUrl = DefaultProductionApiUrl;
         var graceHours = 72;
 
         TryReadFromFile(Path.Combine(AppContext.BaseDirectory, ConfigFileName), ref baseUrl, ref graceHours);
@@ -28,7 +29,7 @@ public static class CustomerClientConfigLoader
         }
 
         var envUrl = Environment.GetEnvironmentVariable(EnvApiUrlVariable);
-        if (!string.IsNullOrWhiteSpace(envUrl))
+        if (!string.IsNullOrWhiteSpace(envUrl) && IsConfiguredEndpoint(envUrl.Trim()))
         {
             baseUrl = envUrl.Trim();
         }
@@ -64,7 +65,7 @@ public static class CustomerClientConfigLoader
             var json = File.ReadAllText(path);
             var parsed = JsonSerializer.Deserialize<CustomerClientConfig>(json, JsonOptions);
             if (parsed is null) return;
-            if (!string.IsNullOrWhiteSpace(parsed.LicensingApiBaseUrl))
+            if (IsConfiguredEndpoint(parsed.LicensingApiBaseUrl))
             {
                 baseUrl = parsed.LicensingApiBaseUrl.Trim();
             }
@@ -75,7 +76,7 @@ public static class CustomerClientConfigLoader
         }
         catch
         {
-            // Ignore malformed optional override; validation will report SERVER_UNAVAILABLE clearly.
+            // Ignore malformed optional override; default production URL remains active.
         }
     }
 

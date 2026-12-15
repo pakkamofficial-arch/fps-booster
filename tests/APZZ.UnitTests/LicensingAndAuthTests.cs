@@ -1,6 +1,8 @@
 using APZZ.Core.Enums;
 using APZZ.Core.Models;
 using APZZ.Core.Mvvm;
+using APZZ.Infrastructure.Services;
+using APZZ.Licensing;
 using APZZ.Licensing.Admin;
 using Xunit;
 
@@ -132,6 +134,39 @@ public sealed class LicensingAndAuthTests
         Assert.True(cmd.CanExecute(null));
         cmd.Execute(null);
         Assert.True(executed);
+    }
+
+    [Fact]
+    public void CustomerClientConfigLoader_DefaultsToProductionRenderUrl_EvenWithMissingOrPlaceholderConfig()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), $"apzz-cfgtest-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            var prev = Environment.GetEnvironmentVariable(CustomerClientConfigLoader.EnvApiUrlVariable);
+            Environment.SetEnvironmentVariable(CustomerClientConfigLoader.EnvApiUrlVariable, null);
+            try
+            {
+                var paths = new AppPathProvider(tempDir);
+                var cfg1 = CustomerClientConfigLoader.Load(paths);
+                Assert.Equal(CustomerClientConfigLoader.DefaultProductionApiUrl, cfg1.LicensingApiBaseUrl);
+                Assert.True(CustomerClientConfigLoader.IsConfiguredEndpoint(cfg1.LicensingApiBaseUrl));
+
+                File.WriteAllText(
+                    Path.Combine(tempDir, CustomerClientConfigLoader.ConfigFileName),
+                    "{\"LicensingApiBaseUrl\":\"https://REPLACE_WITH_YOUR_DEPLOYED_SERVER_URL\",\"OfflineGraceHours\":72}");
+                var cfg2 = CustomerClientConfigLoader.Load(paths);
+                Assert.Equal(CustomerClientConfigLoader.DefaultProductionApiUrl, cfg2.LicensingApiBaseUrl);
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable(CustomerClientConfigLoader.EnvApiUrlVariable, prev);
+            }
+        }
+        finally
+        {
+            try { Directory.Delete(tempDir, true); } catch { }
+        }
     }
 
     private sealed class SampleObservable : ObservableObject

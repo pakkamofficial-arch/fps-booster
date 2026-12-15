@@ -67,7 +67,7 @@ public sealed class CentralCustomerLicenseService : ILicenseService, IDisposable
         }
         else
         {
-            _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(12) };
+            _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(45) };
             _ownsHttpClient = true;
         }
     }
@@ -76,6 +76,39 @@ public sealed class CentralCustomerLicenseService : ILicenseService, IDisposable
     {
         var result = await ValidateCurrentLicenseAsync(null, cancellationToken).ConfigureAwait(false);
         return result.Record;
+    }
+
+    public async Task<bool?> CheckRemoteLicenseRevokedOrExpiredAsync(
+        string? licenseId,
+        string? licenseKey,
+        string deviceFingerprint,
+        CancellationToken cancellationToken = default)
+    {
+        var config = CustomerClientConfigLoader.Load(_pathProvider);
+        if (!CustomerClientConfigLoader.IsConfiguredEndpoint(config.LicensingApiBaseUrl))
+        {
+            return null;
+        }
+
+        var query = !string.IsNullOrWhiteSpace(licenseId)
+            ? $"licenseId={Uri.EscapeDataString(licenseId)}&deviceFingerprint={Uri.EscapeDataString(deviceFingerprint)}"
+            : $"licenseKey={Uri.EscapeDataString(LicenseKeyGenerator.NormalizeKey(licenseKey))}&deviceFingerprint={Uri.EscapeDataString(deviceFingerprint)}";
+
+        try
+        {
+            using var resp = await _httpClient.GetAsync(
+                $"{config.LicensingApiBaseUrl}/api/v1/customer/licenses/status?{query}",
+                cancellationToken).ConfigureAwait(false);
+            if (!resp.IsSuccessStatusCode) return null;
+            var body = await resp.Content.ReadFromJsonAsync<CustomerStatusApiResponse>(JsonOptions, cancellationToken).ConfigureAwait(false);
+            if (body?.Ok != true || body.License is null) return null;
+            return string.Equals(body.License.Status, "Revoked", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(body.License.Status, "Expired", StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     public async Task<ServerConnectivityStatus> CheckServerHealthAsync(CancellationToken cancellationToken = default)
@@ -675,5 +708,18 @@ public sealed class CentralCustomerLicenseService : ILicenseService, IDisposable
         public string? LicenseId { get; set; }
         public string? LicenseKey { get; set; }
         public DateTime? ActivatedAtUtc { get; set; }
+    }
+
+    private sealed class CustomerStatusApiResponse
+    {
+        public bool Ok { get; set; }
+        public CustomerStatusDto? License { get; set; }
+    }
+
+    private sealed class CustomerStatusDto
+    {
+        public string? LicenseId { get; set; }
+        public string? Status { get; set; }
+        public bool DeviceBound { get; set; }
     }
 }

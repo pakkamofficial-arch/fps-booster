@@ -33,4 +33,9 @@
   <ItemGroup>
     <Resource Include="Assets\**" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="apzz-client.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 </Project>

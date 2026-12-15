@@ -61,7 +61,7 @@ public sealed class CentralAdminLicensingService : IAdminLicensingService, ICent
         }
         else
         {
-            _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+            _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(45) };
             _ownsHttpClient = true;
         }
     }

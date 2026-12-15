@@ -31,8 +31,8 @@ public sealed class CustomerLicenseVerifier : ICustomerLicenseVerifier
 
     private const string DefaultEmbeddedPublicKeyPem = """
         -----BEGIN PUBLIC KEY-----
-        MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEis4OaVR6CVxQCmyZ7B1tEezm0yls
-        0A3E/2xA8qpbyuv9OrNz5Z8N6XGwbGhM/IVuMRF+rPpobxiD/e+W3x7Wgg==
+        MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5FZbkChPrQnL5upZkHnjsuuhagVe
+        OOHRTx8YY5iUpKu5avYc9Ik638ixAhhF66XRaUvvoVng7FZPlF7ULVtmsg==
         -----END PUBLIC KEY-----
         """;
 
